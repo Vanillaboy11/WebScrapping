@@ -8,7 +8,7 @@ OUTPUT_FILE = "triqui_trc_bible.csv"
 def parse_sfm_file(filepath):
     book_code = os.path.basename(filepath).split("trc")[0].replace("/", "").replace("\\", "")
     if len(book_code) > 4:
-        book_code = book_code[-3:]  # evita nombres extra largos
+        book_code = book_code[-3:]  # avoid extra long names
 
     entries = []
     current_chapter = None
@@ -18,12 +18,12 @@ def parse_sfm_file(filepath):
         for line in f:
             line = line.strip()
 
-            # Capítulo
+            # Chapter
             if line.startswith(r"\c "):
                 current_chapter = line.split(" ", 1)[1].strip()
                 continue
 
-            # Versículo
+            # Verse
             if line.startswith(r"\v "):
                 parts = line.split(" ", 2)
                 if len(parts) >= 3:
@@ -40,7 +40,7 @@ def process_all_sfm():
 
     for filename in os.listdir(SFM_DIR):
         if filename.lower().endswith(".sfm"):
-            print("Procesando:", filename)
+            print("Processing:", filename)
             filepath = os.path.join(SFM_DIR, filename)
             all_entries.extend(parse_sfm_file(filepath))
 
