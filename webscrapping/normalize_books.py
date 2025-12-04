@@ -1,7 +1,7 @@
 import pandas as pd
 import re
 
-TRC_CSV = "triqui_bible.csv"
+TRC_CSV = "triqui_trc_bible.csv"
 ENG_CSV = "english_web_bible_clean.csv"
 OUT_TRC = "triqui_normalized.csv"
 OUT_ENG = "english_normalized.csv"
